@@ -1,0 +1,74 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/capture",
+    "crates/encoder",
+    "crates/decoder",
+    "crates/input",
+    "crates/network",
+    "crates/wol",
+    "crates/host-service",
+    "crates/client-viewer",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0"
+repository = "https://github.com/MhmdMK277/ScreenShare"
+authors = ["ScreenShare contributors"]
+
+[workspace.dependencies]
+# Internal crates
+screenshare-core = { path = "crates/core" }
+screenshare-capture = { path = "crates/capture" }
+screenshare-encoder = { path = "crates/encoder" }
+screenshare-decoder = { path = "crates/decoder" }
+screenshare-input = { path = "crates/input" }
+screenshare-network = { path = "crates/network" }
+screenshare-wol = { path = "crates/wol" }
+
+# Async runtime & networking
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time", "macros", "io-util", "signal"] }
+bytes = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+bincode = "1.3"
+
+# Compression (Phase 1 codec)
+lz4_flex = "0.11"
+
+# Crypto
+chacha20poly1305 = "0.10"
+x25519-dalek = { version = "2", features = ["getrandom"] }
+sha2 = "0.10"
+rand = "0.8"
+
+# Windows APIs
+windows = "0.58"
+
+# Client window & presentation
+winit = "0.29"
+softbuffer = "0.4"
+
+# Utilities
+thiserror = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# Fast enough to be usable, quick to build
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
